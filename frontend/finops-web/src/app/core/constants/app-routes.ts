@@ -1,0 +1,21 @@
+/** Client route paths, declared once so navigation calls never hardcode a string. */
+export const AppRoutes = {
+  login: '/login',
+  dashboard: '/dashboard',
+  changePassword: '/change-password',
+  accounts: '/chart-of-accounts',
+  accountNew: '/chart-of-accounts/new',
+  accountEdit: (id: number) => `/chart-of-accounts/${id}`,
+  journals: '/journal-entries',
+  journalNew: '/journal-entries/new',
+  journalEdit: (id: number) => `/journal-entries/${id}/edit`,
+  journalDetail: (id: number) => `/journal-entries/${id}`,
+  generalLedger: '/general-ledger',
+  reports: '/reports',
+  trialBalance: '/reports/trial-balance',
+  profitAndLoss: '/reports/profit-and-loss',
+  users: '/user-management',
+  settings: '/settings',
+  auditLog: '/audit-log',
+  forbidden: '/forbidden',
+} as const;

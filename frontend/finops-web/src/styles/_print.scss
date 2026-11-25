@@ -1,0 +1,26 @@
+@media print {
+  .fin-sidebar,
+  .fin-topbar,
+  .fin-no-print,
+  .fin-toast-host {
+    display: none !important;
+  }
+
+  .fin-shell__content {
+    padding: 0 !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .fin-panel {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .fin-table thead th {
+    background: #ffffff;
+    color: #000000;
+  }
+}
