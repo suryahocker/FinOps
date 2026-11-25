@@ -1,0 +1,147 @@
+.fin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+
+  label {
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .fin-field__hint {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+  }
+}
+
+.fin-input,
+.fin-select,
+.fin-textarea {
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: 0.875rem;
+
+  &:disabled {
+    background: var(--muted);
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+  }
+
+  &.fin-input--invalid {
+    border-color: var(--error);
+  }
+}
+
+.fin-textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.fin-input--numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.fin-error {
+  color: var(--error);
+  font-size: 0.75rem;
+}
+
+.fin-form-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.fin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+}
+
+/* Buttons */
+.fin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+
+  &:hover:not(:disabled) {
+    background: var(--border);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.fin-btn--primary {
+  background: var(--teal);
+  color: var(--teal-foreground);
+
+  &:hover:not(:disabled) {
+    background: #0b7f75;
+  }
+}
+
+.fin-btn--navy {
+  background: var(--navy);
+  color: var(--navy-foreground);
+
+  &:hover:not(:disabled) {
+    background: #0f2440;
+  }
+}
+
+.fin-btn--success {
+  background: var(--success);
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    background: #15903f;
+  }
+}
+
+.fin-btn--danger {
+  border-color: rgb(220 38 38 / 30%);
+  background: transparent;
+  color: var(--error);
+
+  &:hover:not(:disabled) {
+    background: rgb(220 38 38 / 6%);
+  }
+}
+
+.fin-btn--ghost {
+  background: transparent;
+  color: var(--muted-foreground);
+
+  &:hover:not(:disabled) {
+    background: var(--muted);
+    color: var(--navy);
+  }
+}
+
+.fin-btn--sm {
+  padding: 0.3125rem 0.625rem;
+  font-size: 0.75rem;
+}

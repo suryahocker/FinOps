@@ -1,0 +1,130 @@
+@host = http://localhost:5175
+@email = admin@finops.local
+@password = Admin#12345
+
+### Health
+GET {{host}}/health
+
+### Sign in - copy the token into @token below
+# @name login
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "{{email}}", "password": "{{password}}" }
+
+@token = {{login.response.body.token}}
+
+### Who am I
+GET {{host}}/api/v1/auth/me
+Authorization: Bearer {{token}}
+
+### Company profile
+GET {{host}}/api/v1/company
+Authorization: Bearer {{token}}
+
+### Current accounting period
+GET {{host}}/api/v1/periods/current
+Authorization: Bearer {{token}}
+
+### Chart of accounts
+GET {{host}}/api/v1/accounts?page=1&pageSize=25
+Authorization: Bearer {{token}}
+
+### Account lookup for the journal line editor
+GET {{host}}/api/v1/accounts/lookup?q=1200
+Authorization: Bearer {{token}}
+
+### Create an account
+POST {{host}}/api/v1/accounts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "accountCode": "6600", "name": "Software Subscriptions", "accountType": 5 }
+
+### Create a balanced journal draft
+# @name draft
+POST {{host}}/api/v1/journals
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "journalDate": "2026-11-19",
+  "description": "Monthly cloud hosting accrual",
+  "reference": "ACCR-11",
+  "lines": [
+    { "accountId": 11, "debit": 8740.55, "credit": 0, "description": "Cloud hosting" },
+    { "accountId": 5,  "debit": 0, "credit": 8740.55, "description": "Accrued liability" }
+  ]
+}
+
+### Submit it
+POST {{host}}/api/v1/journals/1/submit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "rowVersion": null }
+
+### Approve it - fails with 403 if you submitted it yourself (BR-003)
+POST {{host}}/api/v1/journals/1/approve
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "rowVersion": null }
+
+### Post it to the ledger
+POST {{host}}/api/v1/journals/1/post
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "rowVersion": null }
+
+### Reverse it
+POST {{host}}/api/v1/journals/1/reverse
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "reversalDate": "2026-11-19", "reason": "Accrual raised against the wrong period" }
+
+### My approval queue
+GET {{host}}/api/v1/approvals/pending
+Authorization: Bearer {{token}}
+
+### Account ledger
+GET {{host}}/api/v1/general-ledger?accountId=11&page=1&pageSize=25
+Authorization: Bearer {{token}}
+
+### Ledger transactions - the dashboard projection
+GET {{host}}/api/v1/general-ledger/transactions?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Trial balance - debits must equal credits
+GET {{host}}/api/v1/reports/trial-balance
+Authorization: Bearer {{token}}
+
+### Profit and loss
+GET {{host}}/api/v1/reports/profit-and-loss?fromDate=2026-01-01&toDate=2026-12-31
+Authorization: Bearer {{token}}
+
+### Dashboard summary
+GET {{host}}/api/v1/dashboard/summary
+Authorization: Bearer {{token}}
+
+### Users
+GET {{host}}/api/v1/users?page=1&pageSize=25
+Authorization: Bearer {{token}}
+
+### Create an accountant to exercise maker-checker
+POST {{host}}/api/v1/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "accountant@finops.local",
+  "fullName": "Priya Raman",
+  "password": "Account#12345",
+  "roles": [ "Accountant" ]
+}
+
+### Audit trail
+GET {{host}}/api/v1/audit-logs?page=1&pageSize=25
+Authorization: Bearer {{token}}

@@ -1,0 +1,59 @@
+/*
+ * FinOps design tokens - Modern Enterprise Blue + Teal (light theme).
+ * These nine values are the locked palette from the BRD; they are copied verbatim from the
+ * approved prototype. No component may hardcode a colour.
+ */
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --navy: #142d4e;
+  --navy-foreground: #ffffff;
+  --teal: #0d9488;
+  --teal-foreground: #ffffff;
+
+  /* Status */
+  --success: #16a34a;
+  --pending: #d97706;
+  --error: #dc2626;
+  --info: #2563eb;
+
+  /* Surfaces and text */
+  --background: #f5f7fa;
+  --foreground: #334155;
+  --card: #ffffff;
+  --muted: #eef1f5;
+  --muted-foreground: #64748b;
+  --accent: #e6f4f2;
+  --border: #e2e8f0;
+  --ring: var(--teal);
+
+  /* Sidebar */
+  --sidebar: var(--navy);
+  --sidebar-accent: rgb(255 255 255 / 8%);
+  --sidebar-border: rgb(255 255 255 / 10%);
+
+  /* Chart series - navy, teal, info, pending, slate */
+  --chart-1: #142d4e;
+  --chart-2: #0d9488;
+  --chart-3: #2563eb;
+  --chart-4: #d97706;
+  --chart-5: #94a3b8;
+
+  /* Geometry and type */
+  --radius: 0.5rem;
+  --radius-sm: 0.3rem;
+  --radius-lg: 0.75rem;
+  --radius-pill: 999px;
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+
+  --sidebar-width: 16rem;
+  --topbar-height: 4rem;
+  --content-max-width: 100rem;
+
+  --shadow-sm: 0 1px 2px rgb(20 45 78 / 6%);
+  --shadow-md: 0 4px 12px rgb(20 45 78 / 10%);
+  --shadow-lg: 0 12px 32px rgb(20 45 78 / 18%);
+}
