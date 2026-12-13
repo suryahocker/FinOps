@@ -55,6 +55,23 @@ public static class ErrorMessages
     public const string DocumentNotDraft = "{0} is {1}, so it cannot be changed.";
     public const string DocumentHasAllocations = "{0} has receipts or payments allocated to it and cannot be voided.";
 
+    // Receivables, payables and banking
+    public const string PartyInactive = "{0} is inactive and cannot be used on a new transaction.";
+    public const string ControlAccountMissing =
+        "Control account {0} does not exist in the chart of accounts, so this document cannot be posted.";
+    public const string DocumentNotPosted = "{0} has not been posted yet.";
+    public const string AllocationNotFound = "That allocation does not exist on {0}.";
+    public const string ReceiptCustomerMismatch =
+        "A receipt can only be allocated to invoices belonging to the same customer.";
+    public const string PaymentVendorMismatch =
+        "A payment can only settle bills belonging to the same vendor.";
+    public const string TransferNeedsTwoAccounts =
+        "A transfer must move cash between two different bank accounts.";
+    public const string BankAccountHasActivity =
+        "Bank account {0} has posted transactions, so it cannot be deactivated.";
+    public const string PartyHasOpenDocuments =
+        "{0} has open documents, so it cannot be deactivated.";
+
     public static string For(string template, params object[] arguments)
     {
         return string.Format(CultureInfo.InvariantCulture, template, arguments);

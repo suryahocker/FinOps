@@ -32,6 +32,24 @@ public interface IAppDbContext
 
     DbSet<BankAccount> BankAccounts { get; }
 
+    DbSet<CustomerInvoice> CustomerInvoices { get; }
+
+    DbSet<CustomerInvoiceLine> CustomerInvoiceLines { get; }
+
+    DbSet<Receipt> Receipts { get; }
+
+    DbSet<ReceiptAllocation> ReceiptAllocations { get; }
+
+    DbSet<VendorBill> VendorBills { get; }
+
+    DbSet<VendorBillLine> VendorBillLines { get; }
+
+    DbSet<Payment> Payments { get; }
+
+    DbSet<PaymentAllocation> PaymentAllocations { get; }
+
+    DbSet<BankTransaction> BankTransactions { get; }
+
     /// <summary>Read-only projection of the Identity user table, for display-name joins.</summary>
     DbSet<UserReference> UserReferences { get; }
 

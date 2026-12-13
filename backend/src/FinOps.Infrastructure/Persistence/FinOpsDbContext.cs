@@ -69,6 +69,51 @@ public sealed class FinOpsDbContext : IdentityDbContext<ApplicationUser, Identit
         get { return Set<BankAccount>(); }
     }
 
+    public DbSet<CustomerInvoice> CustomerInvoices
+    {
+        get { return Set<CustomerInvoice>(); }
+    }
+
+    public DbSet<CustomerInvoiceLine> CustomerInvoiceLines
+    {
+        get { return Set<CustomerInvoiceLine>(); }
+    }
+
+    public DbSet<Receipt> Receipts
+    {
+        get { return Set<Receipt>(); }
+    }
+
+    public DbSet<ReceiptAllocation> ReceiptAllocations
+    {
+        get { return Set<ReceiptAllocation>(); }
+    }
+
+    public DbSet<VendorBill> VendorBills
+    {
+        get { return Set<VendorBill>(); }
+    }
+
+    public DbSet<VendorBillLine> VendorBillLines
+    {
+        get { return Set<VendorBillLine>(); }
+    }
+
+    public DbSet<Payment> Payments
+    {
+        get { return Set<Payment>(); }
+    }
+
+    public DbSet<PaymentAllocation> PaymentAllocations
+    {
+        get { return Set<PaymentAllocation>(); }
+    }
+
+    public DbSet<BankTransaction> BankTransactions
+    {
+        get { return Set<BankTransaction>(); }
+    }
+
     public DbSet<UserReference> UserReferences
     {
         get { return Set<UserReference>(); }

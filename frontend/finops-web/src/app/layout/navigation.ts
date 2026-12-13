@@ -40,23 +40,23 @@ export const navGroups: NavGroup[] = [
   {
     label: 'Receivables',
     items: [
-      { label: 'Customers', route: '/customers', icon: 'customers', roles: allRoles, comingSoon: true },
-      { label: 'Invoices', route: '/invoices', icon: 'invoices', roles: allRoles, comingSoon: true },
-      { label: 'Receipts', route: '/receipts', icon: 'receipts', roles: allRoles, comingSoon: true },
+      { label: 'Customers', route: AppRoutes.customers, icon: 'customers', roles: allRoles },
+      { label: 'Invoices', route: AppRoutes.invoices, icon: 'invoices', roles: allRoles },
+      { label: 'Receipts', route: AppRoutes.receipts, icon: 'receipts', roles: allRoles },
     ],
   },
   {
     label: 'Payables',
     items: [
-      { label: 'Vendors', route: '/vendors', icon: 'vendors', roles: allRoles, comingSoon: true },
-      { label: 'Bills', route: '/bills', icon: 'bills', roles: allRoles, comingSoon: true },
-      { label: 'Payments', route: '/payments', icon: 'payments', roles: allRoles, comingSoon: true },
+      { label: 'Vendors', route: AppRoutes.vendors, icon: 'vendors', roles: allRoles },
+      { label: 'Bills', route: AppRoutes.bills, icon: 'bills', roles: allRoles },
+      { label: 'Payments', route: AppRoutes.payments, icon: 'payments', roles: allRoles },
     ],
   },
   {
     label: 'Treasury & Insights',
     items: [
-      { label: 'Banking', route: '/banking', icon: 'banking', roles: allRoles, comingSoon: true },
+      { label: 'Banking', route: AppRoutes.banking, icon: 'banking', roles: allRoles },
       { label: 'Reports', route: AppRoutes.reports, icon: 'reports', roles: allRoles },
     ],
   },

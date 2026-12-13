@@ -37,6 +37,34 @@ export enum FiscalPeriodStatus {
   Closed = 1,
 }
 
+export enum DocumentStatus {
+  Draft = 0,
+  Issued = 1,
+  PartiallyPaid = 2,
+  Paid = 3,
+  Voided = 4,
+}
+
+export enum PaymentStatus {
+  Draft = 0,
+  Submitted = 1,
+  Approved = 2,
+  Posted = 3,
+  Voided = 4,
+}
+
+/** A receipt or bank transaction is posted the moment it is recorded. */
+export enum PostingStatus {
+  Posted = 0,
+  Voided = 1,
+}
+
+export enum BankTransactionType {
+  Deposit = 1,
+  Withdrawal = 2,
+  Transfer = 3,
+}
+
 export const accountTypeLabels: Record<AccountType, string> = {
   [AccountType.Asset]: 'Asset',
   [AccountType.Liability]: 'Liability',
@@ -69,6 +97,41 @@ export const journalSourceLabels: Record<JournalSource, string> = {
   [JournalSource.BankTransaction]: 'Bank transaction',
   [JournalSource.Receipt]: 'Receipt',
 };
+
+export const documentStatusLabels: Record<DocumentStatus, string> = {
+  [DocumentStatus.Draft]: 'Draft',
+  [DocumentStatus.Issued]: 'Issued',
+  [DocumentStatus.PartiallyPaid]: 'Partially paid',
+  [DocumentStatus.Paid]: 'Paid',
+  [DocumentStatus.Voided]: 'Voided',
+};
+
+export const paymentStatusLabels: Record<PaymentStatus, string> = {
+  [PaymentStatus.Draft]: 'Draft',
+  [PaymentStatus.Submitted]: 'Submitted',
+  [PaymentStatus.Approved]: 'Approved',
+  [PaymentStatus.Posted]: 'Posted',
+  [PaymentStatus.Voided]: 'Voided',
+};
+
+export const postingStatusLabels: Record<PostingStatus, string> = {
+  [PostingStatus.Posted]: 'Posted',
+  [PostingStatus.Voided]: 'Voided',
+};
+
+export const bankTransactionTypeLabels: Record<BankTransactionType, string> = {
+  [BankTransactionType.Deposit]: 'Deposit',
+  [BankTransactionType.Withdrawal]: 'Withdrawal',
+  [BankTransactionType.Transfer]: 'Transfer',
+};
+
+export const documentStatusOptions = Object.values(DocumentStatus)
+  .filter((value): value is DocumentStatus => typeof value === 'number')
+  .map((value) => ({ value, label: documentStatusLabels[value] }));
+
+export const paymentStatusOptions = Object.values(PaymentStatus)
+  .filter((value): value is PaymentStatus => typeof value === 'number')
+  .map((value) => ({ value, label: paymentStatusLabels[value] }));
 
 export const accountTypeOptions = Object.values(AccountType)
   .filter((value): value is AccountType => typeof value === 'number')
