@@ -129,15 +129,193 @@ export const appRoutes: Routes = [
           import('@features/admin/audit-log.component').then((m) => m.AuditLogComponent),
       },
 
-      // Planned modules, shown honestly rather than hidden.
-      ...['customers', 'invoices', 'receipts', 'vendors', 'bills', 'payments', 'banking'].map(
-        (path) => ({
-          path,
-          title: 'Coming soon - FinOps',
-          loadComponent: () =>
-            import('@features/misc/coming-soon.component').then((m) => m.ComingSoonComponent),
-        }),
-      ),
+      // Receivables
+      {
+        path: 'customers',
+        title: 'Customers - FinOps',
+        loadComponent: () =>
+          import('@features/receivables/customer-list.component').then((m) => m.CustomerListComponent),
+      },
+      {
+        path: 'customers/new',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'New customer - FinOps',
+        loadComponent: () =>
+          import('@features/receivables/customer-form.component').then((m) => m.CustomerFormComponent),
+      },
+      {
+        path: 'customers/:id',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'Edit customer - FinOps',
+        loadComponent: () =>
+          import('@features/receivables/customer-form.component').then((m) => m.CustomerFormComponent),
+      },
+      {
+        path: 'invoices',
+        title: 'Invoices - FinOps',
+        loadComponent: () =>
+          import('@features/receivables/invoice-list.component').then((m) => m.InvoiceListComponent),
+      },
+      {
+        path: 'invoices/new',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'New invoice - FinOps',
+        loadComponent: () =>
+          import('@features/receivables/invoice-form.component').then((m) => m.InvoiceFormComponent),
+      },
+      {
+        path: 'invoices/:id/edit',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'Edit invoice - FinOps',
+        loadComponent: () =>
+          import('@features/receivables/invoice-form.component').then((m) => m.InvoiceFormComponent),
+      },
+      {
+        path: 'invoices/:id',
+        title: 'Invoice - FinOps',
+        loadComponent: () =>
+          import('@features/receivables/invoice-detail.component').then((m) => m.InvoiceDetailComponent),
+      },
+      {
+        path: 'receipts',
+        title: 'Receipts - FinOps',
+        loadComponent: () =>
+          import('@features/receivables/receipt-list.component').then((m) => m.ReceiptListComponent),
+      },
+      {
+        path: 'receipts/new',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'Record receipt - FinOps',
+        loadComponent: () =>
+          import('@features/receivables/receipt-form.component').then((m) => m.ReceiptFormComponent),
+      },
+      {
+        path: 'receipts/:id',
+        title: 'Receipt - FinOps',
+        loadComponent: () =>
+          import('@features/receivables/receipt-detail.component').then((m) => m.ReceiptDetailComponent),
+      },
+
+      // Payables
+      {
+        path: 'vendors',
+        title: 'Vendors - FinOps',
+        loadComponent: () =>
+          import('@features/payables/vendor-list.component').then((m) => m.VendorListComponent),
+      },
+      {
+        path: 'vendors/new',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'New vendor - FinOps',
+        loadComponent: () =>
+          import('@features/payables/vendor-form.component').then((m) => m.VendorFormComponent),
+      },
+      {
+        path: 'vendors/:id',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'Edit vendor - FinOps',
+        loadComponent: () =>
+          import('@features/payables/vendor-form.component').then((m) => m.VendorFormComponent),
+      },
+      {
+        path: 'bills',
+        title: 'Bills - FinOps',
+        loadComponent: () =>
+          import('@features/payables/bill-list.component').then((m) => m.BillListComponent),
+      },
+      {
+        path: 'bills/new',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'New bill - FinOps',
+        loadComponent: () =>
+          import('@features/payables/bill-form.component').then((m) => m.BillFormComponent),
+      },
+      {
+        path: 'bills/:id/edit',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'Edit bill - FinOps',
+        loadComponent: () =>
+          import('@features/payables/bill-form.component').then((m) => m.BillFormComponent),
+      },
+      {
+        path: 'bills/:id',
+        title: 'Bill - FinOps',
+        loadComponent: () =>
+          import('@features/payables/bill-detail.component').then((m) => m.BillDetailComponent),
+      },
+      {
+        path: 'payments',
+        title: 'Payments - FinOps',
+        loadComponent: () =>
+          import('@features/payables/payment-list.component').then((m) => m.PaymentListComponent),
+      },
+      {
+        path: 'payments/new',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'New payment - FinOps',
+        loadComponent: () =>
+          import('@features/payables/payment-form.component').then((m) => m.PaymentFormComponent),
+      },
+      {
+        path: 'payments/:id/edit',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'Edit payment - FinOps',
+        loadComponent: () =>
+          import('@features/payables/payment-form.component').then((m) => m.PaymentFormComponent),
+      },
+      {
+        path: 'payments/:id',
+        title: 'Payment - FinOps',
+        loadComponent: () =>
+          import('@features/payables/payment-detail.component').then((m) => m.PaymentDetailComponent),
+      },
+
+      // Banking
+      {
+        path: 'banking',
+        title: 'Banking - FinOps',
+        loadComponent: () =>
+          import('@features/banking/banking.component').then((m) => m.BankingComponent),
+      },
+      {
+        path: 'banking/accounts/new',
+        canActivate: [roleGuard(Roles.controller)],
+        title: 'New bank account - FinOps',
+        loadComponent: () =>
+          import('@features/banking/bank-account-form.component').then((m) => m.BankAccountFormComponent),
+      },
+      {
+        path: 'banking/accounts/:id',
+        canActivate: [roleGuard(Roles.controller)],
+        title: 'Edit bank account - FinOps',
+        loadComponent: () =>
+          import('@features/banking/bank-account-form.component').then((m) => m.BankAccountFormComponent),
+      },
+      {
+        path: 'banking/transactions/new',
+        canActivate: [roleGuard(Roles.controller, Roles.accountant)],
+        title: 'Record movement - FinOps',
+        loadComponent: () =>
+          import('@features/banking/bank-transaction-form.component').then(
+            (m) => m.BankTransactionFormComponent,
+          ),
+      },
+
+      // Aging reports: one component, two routes.
+      {
+        path: 'reports/ar-aging',
+        data: { mode: 'receivables' },
+        title: 'Receivables Aging - FinOps',
+        loadComponent: () =>
+          import('@features/reports/aging-report.component').then((m) => m.AgingReportComponent),
+      },
+      {
+        path: 'reports/ap-aging',
+        data: { mode: 'payables' },
+        title: 'Payables Aging - FinOps',
+        loadComponent: () =>
+          import('@features/reports/aging-report.component').then((m) => m.AgingReportComponent),
+      },
 
       {
         path: '**',

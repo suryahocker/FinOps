@@ -365,6 +365,106 @@ namespace FinOps.Infrastructure.Persistence.Migrations
                     b.ToTable("BankAccounts", (string)null);
                 });
 
+            modelBuilder.Entity("FinOps.Domain.Banking.BankTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("BankAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CounterAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CounterBankAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("FiscalPeriodId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("JournalId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("ModifiedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateOnly>("TransactionDate")
+                        .HasColumnType("date");
+
+                    b.Property<byte>("TransactionType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("VoidReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.HasIndex("CounterAccountId");
+
+                    b.HasIndex("CounterBankAccountId");
+
+                    b.HasIndex("FiscalPeriodId");
+
+                    b.HasIndex("JournalId");
+
+                    b.HasIndex("BankAccountId", "TransactionDate")
+                        .HasDatabaseName("IX_BankTransactions_AccountDate");
+
+                    b.ToTable("BankTransactions", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_BankTransactions_Amount", "[Amount] > 0");
+
+                            t.HasCheckConstraint("CK_BankTransactions_Counterpart", "([TransactionType] = 3 AND [CounterBankAccountId] IS NOT NULL AND [CounterAccountId] IS NULL) OR ([TransactionType] <> 3 AND [CounterAccountId] IS NOT NULL AND [CounterBankAccountId] IS NULL)");
+
+                            t.HasCheckConstraint("CK_BankTransactions_NotSelfTransfer", "[CounterBankAccountId] IS NULL OR [CounterBankAccountId] <> [BankAccountId]");
+
+                            t.HasCheckConstraint("CK_BankTransactions_Status", "[Status] IN (0, 1)");
+
+                            t.HasCheckConstraint("CK_BankTransactions_Type", "[TransactionType] BETWEEN 1 AND 3");
+                        });
+                });
+
             modelBuilder.Entity("FinOps.Domain.Controls.AuditLog", b =>
                 {
                     b.Property<int>("Id")
@@ -689,6 +789,165 @@ namespace FinOps.Infrastructure.Persistence.Migrations
                     b.ToView("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("FinOps.Domain.Payables.Payment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTimeOffset?>("ApprovedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ApprovedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("BankAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("FiscalPeriodId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("JournalId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("ModifiedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateOnly>("PaymentDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("PaymentNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTimeOffset?>("PostedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("PostedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("RejectionReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTimeOffset?>("SubmittedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("SubmittedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("VendorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("VoidReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BankAccountId");
+
+                    b.HasIndex("CreatedBy")
+                        .HasDatabaseName("IX_Payments_CreatedBy");
+
+                    b.HasIndex("FiscalPeriodId");
+
+                    b.HasIndex("JournalId");
+
+                    b.HasIndex("VendorId")
+                        .HasDatabaseName("IX_Payments_Vendor");
+
+                    b.HasIndex("CompanyId", "PaymentNumber")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_Payments_Number");
+
+                    b.HasIndex("Status", "PaymentDate")
+                        .HasDatabaseName("IX_Payments_StatusDate");
+
+                    b.ToTable("Payments", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Payments_Amount", "[Amount] >= 0");
+
+                            t.HasCheckConstraint("CK_Payments_NoSelfApproval", "[ApprovedBy] IS NULL OR [ApprovedBy] <> [CreatedBy]");
+
+                            t.HasCheckConstraint("CK_Payments_PostStamp", "([Status] <> 3) OR ([ApprovedBy] IS NOT NULL AND [PostedBy] IS NOT NULL AND [PostedAtUtc] IS NOT NULL AND [JournalId] IS NOT NULL)");
+
+                            t.HasCheckConstraint("CK_Payments_Status", "[Status] BETWEEN 0 AND 4");
+                        });
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Payables.PaymentAllocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AllocatedAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("PaymentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VendorBillId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VendorBillId");
+
+                    b.HasIndex("PaymentId", "VendorBillId")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_PaymentAllocations_Pair");
+
+                    b.ToTable("PaymentAllocations", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PaymentAllocations_Amount", "[AllocatedAmount] > 0");
+                        });
+                });
+
             modelBuilder.Entity("FinOps.Domain.Payables.Vendor", b =>
                 {
                     b.Property<int>("Id")
@@ -747,6 +1006,160 @@ namespace FinOps.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("FinOps.Domain.Payables.VendorBill", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AllocatedAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateOnly>("DocumentDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("DocumentNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateOnly>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("FiscalPeriodId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("JournalId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("ModifiedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("VendorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("VoidReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DueDate")
+                        .HasDatabaseName("IX_VendorBills_Due")
+                        .HasFilter("[Status] IN (1, 2)");
+
+                    b.HasIndex("FiscalPeriodId");
+
+                    b.HasIndex("JournalId");
+
+                    b.HasIndex("CompanyId", "DocumentNumber")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_VendorBills_Number");
+
+                    b.HasIndex("VendorId", "Status")
+                        .HasDatabaseName("IX_VendorBills_VendorStatus");
+
+                    b.ToTable("VendorBills", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_VendorBills_Allocated", "[AllocatedAmount] >= 0 AND [AllocatedAmount] <= [TotalAmount]");
+
+                            t.HasCheckConstraint("CK_VendorBills_Dates", "[DueDate] >= [DocumentDate]");
+
+                            t.HasCheckConstraint("CK_VendorBills_Posted", "[Status] = 0 OR [JournalId] IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_VendorBills_Status", "[Status] BETWEEN 0 AND 4");
+
+                            t.HasCheckConstraint("CK_VendorBills_Total", "[TotalAmount] >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Payables.VendorBillLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("VendorBillId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId")
+                        .HasDatabaseName("IX_VendorBillLines_Account");
+
+                    b.HasIndex("VendorBillId", "LineNumber")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_VendorBillLines_Line");
+
+                    b.ToTable("VendorBillLines", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_VendorBillLines_Amounts", "[Quantity] > 0 AND [UnitPrice] >= 0 AND [Amount] >= 0");
+                        });
+                });
+
             modelBuilder.Entity("FinOps.Domain.Receivables.Customer", b =>
                 {
                     b.Property<int>("Id")
@@ -802,6 +1215,290 @@ namespace FinOps.Infrastructure.Persistence.Migrations
                     b.ToTable("Customers", null, t =>
                         {
                             t.HasCheckConstraint("CK_Customers_PaymentTerm", "[PaymentTermDays] >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Receivables.CustomerInvoice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AllocatedAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateOnly>("DocumentDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("DocumentNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateOnly>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("FiscalPeriodId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("JournalId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("ModifiedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("VoidReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DueDate")
+                        .HasDatabaseName("IX_CustomerInvoices_Due")
+                        .HasFilter("[Status] IN (1, 2)");
+
+                    b.HasIndex("FiscalPeriodId");
+
+                    b.HasIndex("JournalId");
+
+                    b.HasIndex("CompanyId", "DocumentNumber")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_CustomerInvoices_Number");
+
+                    b.HasIndex("CustomerId", "Status")
+                        .HasDatabaseName("IX_CustomerInvoices_CustomerStatus");
+
+                    b.ToTable("CustomerInvoices", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CustomerInvoices_Allocated", "[AllocatedAmount] >= 0 AND [AllocatedAmount] <= [TotalAmount]");
+
+                            t.HasCheckConstraint("CK_CustomerInvoices_Dates", "[DueDate] >= [DocumentDate]");
+
+                            t.HasCheckConstraint("CK_CustomerInvoices_Posted", "[Status] = 0 OR [JournalId] IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_CustomerInvoices_Status", "[Status] BETWEEN 0 AND 4");
+
+                            t.HasCheckConstraint("CK_CustomerInvoices_Total", "[TotalAmount] >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Receivables.CustomerInvoiceLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("CustomerInvoiceId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId")
+                        .HasDatabaseName("IX_CustomerInvoiceLines_Account");
+
+                    b.HasIndex("CustomerInvoiceId", "LineNumber")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_CustomerInvoiceLines_Line");
+
+                    b.ToTable("CustomerInvoiceLines", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CustomerInvoiceLines_Amounts", "[Quantity] > 0 AND [UnitPrice] >= 0 AND [Amount] >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Receivables.Receipt", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AllocatedAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("BankAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("FiscalPeriodId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("JournalId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("ModifiedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateOnly>("ReceiptDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("ReceiptNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("VoidReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BankAccountId");
+
+                    b.HasIndex("FiscalPeriodId");
+
+                    b.HasIndex("JournalId");
+
+                    b.HasIndex("CompanyId", "ReceiptNumber")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_Receipts_Number");
+
+                    b.HasIndex("CustomerId", "ReceiptDate")
+                        .HasDatabaseName("IX_Receipts_CustomerDate");
+
+                    b.ToTable("Receipts", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Receipts_Allocated", "[AllocatedAmount] >= 0 AND [AllocatedAmount] <= [Amount]");
+
+                            t.HasCheckConstraint("CK_Receipts_Amount", "[Amount] > 0");
+
+                            t.HasCheckConstraint("CK_Receipts_Status", "[Status] IN (0, 1)");
+                        });
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Receivables.ReceiptAllocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AllocatedAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("CustomerInvoiceId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReceiptId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerInvoiceId");
+
+                    b.HasIndex("ReceiptId", "CustomerInvoiceId")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_ReceiptAllocations_Pair");
+
+                    b.ToTable("ReceiptAllocations", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ReceiptAllocations_Amount", "[AllocatedAmount] > 0");
                         });
                 });
 
@@ -1092,6 +1789,50 @@ namespace FinOps.Infrastructure.Persistence.Migrations
                     b.Navigation("LedgerAccount");
                 });
 
+            modelBuilder.Entity("FinOps.Domain.Banking.BankTransaction", b =>
+                {
+                    b.HasOne("FinOps.Domain.Banking.BankAccount", "BankAccount")
+                        .WithMany()
+                        .HasForeignKey("BankAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Organization.Company", null)
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Accounting.ChartOfAccount", "CounterAccount")
+                        .WithMany()
+                        .HasForeignKey("CounterAccountId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("FinOps.Domain.Banking.BankAccount", "CounterBankAccount")
+                        .WithMany()
+                        .HasForeignKey("CounterBankAccountId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("FinOps.Domain.Organization.FiscalPeriod", "FiscalPeriod")
+                        .WithMany()
+                        .HasForeignKey("FiscalPeriodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Accounting.Journal", null)
+                        .WithMany()
+                        .HasForeignKey("JournalId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("BankAccount");
+
+                    b.Navigation("CounterAccount");
+
+                    b.Navigation("CounterBankAccount");
+
+                    b.Navigation("FiscalPeriod");
+                });
+
             modelBuilder.Entity("FinOps.Domain.Organization.FiscalPeriod", b =>
                 {
                     b.HasOne("FinOps.Domain.Organization.FiscalYear", "FiscalYear")
@@ -1110,6 +1851,61 @@ namespace FinOps.Infrastructure.Persistence.Migrations
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Payables.Payment", b =>
+                {
+                    b.HasOne("FinOps.Domain.Banking.BankAccount", "BankAccount")
+                        .WithMany()
+                        .HasForeignKey("BankAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Organization.Company", null)
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Organization.FiscalPeriod", "FiscalPeriod")
+                        .WithMany()
+                        .HasForeignKey("FiscalPeriodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Accounting.Journal", null)
+                        .WithMany()
+                        .HasForeignKey("JournalId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("FinOps.Domain.Payables.Vendor", "Vendor")
+                        .WithMany()
+                        .HasForeignKey("VendorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("BankAccount");
+
+                    b.Navigation("FiscalPeriod");
+
+                    b.Navigation("Vendor");
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Payables.PaymentAllocation", b =>
+                {
+                    b.HasOne("FinOps.Domain.Payables.Payment", null)
+                        .WithMany("Allocations")
+                        .HasForeignKey("PaymentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Payables.VendorBill", "VendorBill")
+                        .WithMany()
+                        .HasForeignKey("VendorBillId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("VendorBill");
                 });
 
             modelBuilder.Entity("FinOps.Domain.Payables.Vendor", b =>
@@ -1198,6 +1994,53 @@ namespace FinOps.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("FinOps.Domain.Payables.VendorBill", b =>
+                {
+                    b.HasOne("FinOps.Domain.Organization.Company", null)
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Organization.FiscalPeriod", null)
+                        .WithMany()
+                        .HasForeignKey("FiscalPeriodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Accounting.Journal", null)
+                        .WithMany()
+                        .HasForeignKey("JournalId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("FinOps.Domain.Payables.Vendor", "Vendor")
+                        .WithMany()
+                        .HasForeignKey("VendorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Vendor");
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Payables.VendorBillLine", b =>
+                {
+                    b.HasOne("FinOps.Domain.Accounting.ChartOfAccount", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Payables.VendorBill", "VendorBill")
+                        .WithMany("Lines")
+                        .HasForeignKey("VendorBillId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+
+                    b.Navigation("VendorBill");
+                });
+
             modelBuilder.Entity("FinOps.Domain.Receivables.Customer", b =>
                 {
                     b.HasOne("FinOps.Domain.Organization.Company", null)
@@ -1284,6 +2127,106 @@ namespace FinOps.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("FinOps.Domain.Receivables.CustomerInvoice", b =>
+                {
+                    b.HasOne("FinOps.Domain.Organization.Company", null)
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Receivables.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Organization.FiscalPeriod", null)
+                        .WithMany()
+                        .HasForeignKey("FiscalPeriodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Accounting.Journal", null)
+                        .WithMany()
+                        .HasForeignKey("JournalId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Receivables.CustomerInvoiceLine", b =>
+                {
+                    b.HasOne("FinOps.Domain.Accounting.ChartOfAccount", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Receivables.CustomerInvoice", "CustomerInvoice")
+                        .WithMany("Lines")
+                        .HasForeignKey("CustomerInvoiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+
+                    b.Navigation("CustomerInvoice");
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Receivables.Receipt", b =>
+                {
+                    b.HasOne("FinOps.Domain.Banking.BankAccount", "BankAccount")
+                        .WithMany()
+                        .HasForeignKey("BankAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Organization.Company", null)
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Receivables.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Organization.FiscalPeriod", null)
+                        .WithMany()
+                        .HasForeignKey("FiscalPeriodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Accounting.Journal", null)
+                        .WithMany()
+                        .HasForeignKey("JournalId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("BankAccount");
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Receivables.ReceiptAllocation", b =>
+                {
+                    b.HasOne("FinOps.Domain.Receivables.CustomerInvoice", "CustomerInvoice")
+                        .WithMany()
+                        .HasForeignKey("CustomerInvoiceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FinOps.Domain.Receivables.Receipt", null)
+                        .WithMany("Allocations")
+                        .HasForeignKey("ReceiptId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CustomerInvoice");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -1343,6 +2286,26 @@ namespace FinOps.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("FinOps.Domain.Organization.FiscalYear", b =>
                 {
                     b.Navigation("Periods");
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Payables.Payment", b =>
+                {
+                    b.Navigation("Allocations");
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Payables.VendorBill", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Receivables.CustomerInvoice", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("FinOps.Domain.Receivables.Receipt", b =>
+                {
+                    b.Navigation("Allocations");
                 });
 #pragma warning restore 612, 618
         }

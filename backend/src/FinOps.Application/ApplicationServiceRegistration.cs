@@ -1,7 +1,15 @@
 using System.Reflection;
 using FinOps.Application.Common.Abstractions;
 using FinOps.Application.Modules.Accounts;
+using FinOps.Application.Modules.Aging;
 using FinOps.Application.Modules.Audit;
+using FinOps.Application.Modules.Banking;
+using FinOps.Application.Modules.Bills;
+using FinOps.Application.Modules.Invoices;
+using FinOps.Application.Modules.Parties;
+using FinOps.Application.Modules.Payments;
+using FinOps.Application.Modules.Posting;
+using FinOps.Application.Modules.Receipts;
 using FinOps.Application.Modules.Auth;
 using FinOps.Application.Modules.Company;
 using FinOps.Application.Modules.Dashboard;
@@ -36,6 +44,19 @@ public static class ApplicationServiceRegistration
         services.AddScoped<IReportService, ReportService>();
         services.AddScoped<IDashboardService, DashboardService>();
         services.AddScoped<IAuditLogService, AuditLogService>();
+
+        // Receivables, payables and banking.
+        services.AddScoped<ILedgerPostingService, LedgerPostingService>();
+        services.AddScoped<IPartyLookupService, PartyLookupService>();
+        services.AddScoped<ICustomerService, CustomerService>();
+        services.AddScoped<IVendorService, VendorService>();
+        services.AddScoped<IInvoiceService, InvoiceService>();
+        services.AddScoped<IBillService, BillService>();
+        services.AddScoped<IReceiptService, ReceiptService>();
+        services.AddScoped<IPaymentService, PaymentService>();
+        services.AddScoped<IBankAccountService, BankAccountService>();
+        services.AddScoped<IBankTransactionService, BankTransactionService>();
+        services.AddScoped<IAgingService, AgingService>();
 
         // Every validator in this assembly, so adding a validator needs no registration edit.
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly(), ServiceLifetime.Scoped);

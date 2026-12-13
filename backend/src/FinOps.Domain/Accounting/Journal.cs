@@ -173,6 +173,28 @@ public sealed class Journal : AuditableEntity, IAggregateRoot
         return line;
     }
 
+    /// <summary>
+    /// Adds a line while a system journal is being built. Only the ledger posting service calls
+    /// this: <see cref="AddLine"/> deliberately refuses a system journal, because a user must
+    /// never edit one, but the system itself has to compose it before posting (ADR-004).
+    /// </summary>
+    public JournalLine AddSystemLine(int accountId, decimal debit, decimal credit, string? description)
+    {
+        Guard.AgainstBrokenRule(
+            !IsSystemGenerated,
+            "A manual journal must use AddLine so the draft-only rule applies.");
+
+        Guard.AgainstConflict(
+            Status != JournalStatus.Draft,
+            ErrorMessages.For(ErrorMessages.JournalNotEditable, JournalNumber, Status));
+
+        var line = new JournalLine(_lines.Count + 1, accountId, debit, credit, description);
+        _lines.Add(line);
+        RecalculateTotals();
+
+        return line;
+    }
+
     /// <summary>Replaces every line in one step, which is how the line editor saves a draft.</summary>
     public void ReplaceLines(IEnumerable<(int AccountId, decimal Debit, decimal Credit, string? Description)> lines)
     {
